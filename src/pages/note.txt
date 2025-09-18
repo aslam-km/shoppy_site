@@ -1,0 +1,48 @@
+STORE
+the state of your redux application lives in an object callled STORE
+ACTION
+action is an javascript object carrying information about the type of change to the state and any 
+
+
+
+
+
+
+
+import React from 'react'
+import { Button, Card, Row } from 'react-bootstrap'
+import Header from './components/Header'
+import { useSelector } from 'react-redux'
+
+function Wishlist() {
+const wishlist =useSelector(state=>state.wishlistReducer)
+  return (
+    <>
+      <Header/>
+
+    <div className='container m-5'>
+      <h1 className='text-danger my-3'>Wishlist</h1>
+      <Row className='mt-4 de-flex justify-content-center'>
+
+       <Card style={{ width: '18rem' }}>
+        <Card.Img variant="top" src="https://praush.com/cdn/shop/files/Eyeshdow_Image.jpg?v=1689311655&width=600" />
+        <Card.Body>
+          <Card.Title>Eyeshadow Palette with Mirror</Card.Title>
+          
+           <div className='d-flex align-items-center justify-content-between p-3'>
+              <button className='border border-none'><i className="fa-solid fa-heart me-2 " style={{color:'red', width:'50px'}}></i></button>
+              <button className='border border-none'><i className="fa-solid fa-cart-shopping me-2" style={{color:'green'}}></i></button>
+  
+            </div>
+        </Card.Body>
+      </Card>
+
+      </Row>
+      
+    </div>
+    </>
+  )
+}
+
+export default Wishlist
+
